@@ -9,7 +9,6 @@
 <text x="248" y="68" fill="#E4E2DC" font-size="39" font-weight="600" letter-spacing="-1.2">Khelvin Aditya Arjun</text>
 <text x="250" y="105" fill="#B1AEA8" font-size="19">Informatics Engineering · Universitas Brawijaya</text>
 <path d="M250 127H855" stroke="#494946" stroke-width="1"/>
-<text x="250" y="154" fill="#E4E2DC" font-size="18">Software Development / Cybersecurity / Systems</text>
-<text x="250" y="178" fill="#B1AEA8" font-size="14">Linux · Networking · Web Applications</text>
+<text x="250" y="166" fill="#E4E2DC" font-size="18">Web development / Application security / Linux</text>
 </g>
 </svg>

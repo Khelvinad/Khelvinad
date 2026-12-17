@@ -110,12 +110,12 @@ def render(repo_count, pr_count, days):
     date_span = f"{first:%d %b %Y} – {last:%d %b %Y}"
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="258" viewBox="0 0 900 258" role="img" aria-labelledby="title desc">',
-        f'<title id="title">GitHub activity: {repo_count} public repositories, {total} contributions, {pr_count} public pull requests</title>',
+        f'<title id="title">Public GitHub activity: {repo_count} public repositories, {total} publicly visible contributions, {pr_count} public pull requests</title>',
         f'<desc id="desc">Actual public GitHub profile calendar, {esc(date_span)}. Darker squares indicate less activity, lighter squares more activity.</desc>',
         '<rect x=".5" y=".5" width="899" height="257" rx="8" fill="#191919" stroke="#494946"/>',
         '<g font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace">',
     ]
-    for x, value, label in [(18, repo_count, "PUBLIC REPOSITORIES"), (308, total, "CONTRIBUTIONS"), (598, pr_count, "PUBLIC PULL REQUESTS")]:
+    for x, value, label in [(18, repo_count, "PUBLIC REPOSITORIES"), (308, total, "PUBLIC CONTRIBUTIONS"), (598, pr_count, "PUBLIC PULL REQUESTS")]:
         parts += [
             f'<rect x="{x}" y="16" width="284" height="74" rx="4" fill="#202020" stroke="#494946"/>',
             f'<text x="{x+15}" y="38" fill="#b1aea8" font-size="13">{label}</text>',
@@ -136,7 +136,7 @@ def render(repo_count, pr_count, days):
             prev_week = week
     for offset, label in [(1,"Mon"),(3,"Wed"),(5,"Fri")]:
         parts.append(f'<text x="{origin_x-9:g}" y="{origin_y+offset*step+9}" fill="#b1aea8" text-anchor="end" font-size="11">{label}</text>')
-    parts.append(f'<text x="18" y="245" fill="#b1aea8" font-size="12">PUBLIC PROFILE CALENDAR · {esc(date_span)}</text>')
+    parts.append(f'<text x="18" y="245" fill="#b1aea8" font-size="12">PUBLIC ACTIVITY ONLY · {esc(date_span)}</text>')
     parts.append('<text x="739" y="245" fill="#b1aea8" font-size="11">Less</text>')
     for i, color in enumerate(PALETTE):
         parts.append(f'<rect x="{773+i*13}" y="235" width="10" height="10" rx="2" fill="{color}"/>')
