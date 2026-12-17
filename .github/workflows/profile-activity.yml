@@ -1,0 +1,41 @@
+name: Refresh public profile activity
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/profile-activity.yml'
+      - 'scripts/generate_activity.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-public-activity
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch public data and render SVG
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/generate_activity.py --username Khelvinad --output assets/activity.svg
+      - name: Commit changed activity panel
+        run: |
+          if git diff --quiet -- assets/activity.svg; then
+            echo "Activity is unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/activity.svg
+          git commit -m "Refresh public GitHub activity"
+          git push
