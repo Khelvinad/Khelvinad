@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/profile-header.svg" alt="Khelvin Aditya Arjun, Informatics Engineering at Universitas Brawijaya" width="900"/>
+  <img src="./assets/profile-header.svg" alt="Khelvin Aditya Arjun" width="900"/>
 </div>
 
 I develop web applications and network tools. I study application security through labs and CTF challenges, and use Linux as my main development environment.
